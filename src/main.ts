@@ -14,7 +14,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
   `,
 })
 export class App {
+  // plain property
   name = 'Angular';
+  // signal
   counter = signal(0);
 }
 
