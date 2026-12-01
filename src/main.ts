@@ -11,6 +11,9 @@ import { bootstrapApplication } from '@angular/platform-browser';
     <button (click)="counter.set(counter() - 1)">--</button>
     <span> Counter: {{ counter() }} </span>
     <button (click)="counter.set(counter() + 1)">++</button>
+
+    <input (change)="inputText = ''" />
+    <p>{{ inputText }}</p>
   `,
 })
 export class App {
@@ -18,6 +21,8 @@ export class App {
   name = 'Angular';
   // signal
   counter = signal(0);
+
+  inputText = "oswin"
 }
 
 bootstrapApplication(App);
