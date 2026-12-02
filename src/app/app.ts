@@ -8,10 +8,10 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  // plain property
-  inputText = ''
+  // signal
+  inputText = signal('')
 
   handleInput(event: Event) {
-    this.inputText = (event.target as HTMLInputElement).value
+    this.inputText.set((event.target as HTMLInputElement).value)
   }
 }
