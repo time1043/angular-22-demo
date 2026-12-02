@@ -8,10 +8,25 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
+  handleSubmit(event: Event) {
+    event.preventDefault()
 
-  increment() {
-    this.count.update((count) => count + 1)
+    // vanilla formdata
+    const formElement = event.target as HTMLFormElement
+    const formData = new FormData(formElement)
+
+    // formData.get(): FormDataEntryValue
+    const username = formData.get('username')?.toString().trim()
+    const password = formData.get('password')?.toString().trim()
+
+    // only validate after submission ✅
+    if (!username || !password) {
+      alert('Please enter both username and password.')
+      return
+    }
+
+    alert(`Username: ${username}\nPassword: ${password}`) // mock
+    formElement.reset()
+    return
   }
 }
