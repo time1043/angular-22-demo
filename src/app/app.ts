@@ -8,25 +8,15 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
+  username = signal('')
+  password = signal('')
+
   handleSubmit(event: Event) {
     event.preventDefault()
 
-    // vanilla formdata
-    const formElement = event.target as HTMLFormElement
-    const formData = new FormData(formElement)
-
-    // formData.get(): FormDataEntryValue
-    const username = formData.get('username')?.toString().trim()
-    const password = formData.get('password')?.toString().trim()
-
-    // only validate after submission ✅
-    if (!username || !password) {
-      alert('Please enter both username and password.')
-      return
-    }
-
-    alert(`Username: ${username}\nPassword: ${password}`) // mock
-    formElement.reset()
+    alert(`Username: ${this.username()}\nPassword: ${this.password()}`) // mock
+    this.username.set('')
+    this.password.set('')
     return
   }
 }
