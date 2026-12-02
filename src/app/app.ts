@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, computed, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
 
 @Component({
@@ -8,5 +8,10 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('angular-demo')
+  count = signal(0)
+  doubleCount = computed(() => this.count() * 2)
+
+  increment() {
+    this.count.update((count) => count + 1)
+  }
 }
