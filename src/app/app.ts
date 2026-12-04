@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core'
-import { form, FormField } from '@angular/forms/signals'
+import { form, FormField, max, min, required } from '@angular/forms/signals'
 import { RouterOutlet } from '@angular/router'
 
 /*
@@ -38,7 +38,12 @@ const circleDataInitialValue: CircleData = {
 })
 export class App {
   circleModel = signal<CircleData>({ ...circleDataInitialValue })
-  circleForm = form(this.circleModel)
+  circleForm = form(this.circleModel, (schemaPath) => {
+    min(schemaPath.circleSize, 0, { message: 'circleSize should be positive' })
+
+    min(schemaPath.circleRotate, 0, { message: 'circleRotate should be positive' })
+    max(schemaPath.circleRotate, 360, { message: 'circleRotate should be less than 360' })
+  })
 
   circleStyles = computed(() => {
     return {

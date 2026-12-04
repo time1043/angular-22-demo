@@ -14,11 +14,27 @@
   <label>
     Circle Size
     <input type="number" [formField]="circleForm.circleSize" />
+    @if (circleForm.circleSize().invalid()) {
+      <p class="error">circleSize has validation errors:</p>
+      <ul>
+        @for (error of circleForm.circleSize().errors(); track error) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
   </label>
 
   <label>
-    Circle Rotate
-    <input type="number" [formField]="circleForm.circleRotate" />
+    Circle Rotate {{ circleForm.circleRotate().value() }}
+    <input type="range" [formField]="circleForm.circleRotate" />
+    @if (circleForm.circleRotate().invalid()) {
+      <p class="error">circleRotate has validation errors:</p>
+      <ul>
+        @for (error of circleForm.circleRotate().errors(); track error) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
   </label>
 
   <div class="circle" [style]="circleStyles()">{{ circleForm.circleText().value() }}</div>
