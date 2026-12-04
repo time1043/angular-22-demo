@@ -23,6 +23,13 @@ interface CircleData {
   circleRotate: number
 }
 
+const circleDataInitialValue: CircleData = {
+  backgroundColor: '#45d619',
+  circleText: 'Hi!',
+  circleSize: 150,
+  circleRotate: 0,
+}
+
 @Component({
   imports: [RouterOutlet, FormField],
   selector: 'app-root',
@@ -30,12 +37,7 @@ interface CircleData {
   templateUrl: './app.html',
 })
 export class App {
-  circleModel = signal<CircleData>({
-    backgroundColor: '#45d619',
-    circleText: 'Hi!',
-    circleSize: 150,
-    circleRotate: 0,
-  })
+  circleModel = signal<CircleData>({ ...circleDataInitialValue })
   circleForm = form(this.circleModel)
 
   circleStyles = computed(() => {
@@ -47,4 +49,8 @@ export class App {
       transform: `rotate(${this.circleForm.circleRotate().value()}deg)`,
     }
   })
+
+  handleReset() {
+    this.circleForm().value.set({ ...circleDataInitialValue })
+  }
 }
