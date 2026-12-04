@@ -5,25 +5,13 @@
     <!-- input.id binding with label.for  -->
     <!-- input.name is used for form data  -->
     <label htmlFor="username">Username</label>
-    <input
-      type="text"
-      id="username"
-      name="username"
-      (input)="username.set($event.target.value.trim())"
-      [value]="username()"
-    />
+    <input type="text" id="username" [formField]="loginForm.username" />
 
     <label htmlFor="password">Password</label>
-    <input
-      type="password"
-      id="password"
-      name="password"
-      (input)="password.set($event.target.value.trim())"
-      [value]="password()"
-    />
+    <input type="password" id="password" [formField]="loginForm.password" />
 
     <!-- validate ✅ -->
-    <button type="submit" [disabled]="username() === '' || password() === ''">Submit</button>
+    <button type="submit" [disabled]="loginForm().invalid()">Submit</button>
   </form>
 </main>
 
