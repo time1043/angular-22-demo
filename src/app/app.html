@@ -3,26 +3,22 @@
 
   <label>
     Background color
-    <input
-      type="color"
-      [value]="backgroundColor()"
-      (change)="backgroundColor.set($event.target.value)"
-    />
+    <input type="color" [(ngModel)]="backgroundColor" />
   </label>
 
   <label>
     Circle Text
-    <input type="text" [value]="circleText()" (change)="circleText.set($event.target.value)" />
+    <input type="text" [(ngModel)]="circleText" />
   </label>
 
   <label>
     Circle Size
-    <input type="number" [value]="circleSize()" (change)="setCircleSize($event)" />
+    <input type="number" [(ngModel)]="circleSize" />
   </label>
 
   <label>
     Circle Rotate
-    <input type="number" [value]="circleRotate()" (change)="setCircleRotate($event)" />
+    <input type="number" [(ngModel)]="circleRotate" />
   </label>
 
   <div class="circle" [style]="circleStyles()">{{ circleText() }}</div>
