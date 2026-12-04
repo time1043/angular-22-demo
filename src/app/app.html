@@ -1,6 +1,27 @@
-<div>
-  <p>{{ count() }} * 2 = {{ doubleCount() }}</p>
-  <button (click)="increment()">Increment</button>
-</div>
+<main>
+  <button>Reset</button>
+
+  <label>
+    Background color
+    <input type="color" value="#45d619" />
+  </label>
+
+  <label>
+    Circle Text
+    <input type="text" value="Hi!" />
+  </label>
+
+  <label>
+    Circle Size
+    <input type="number" />
+  </label>
+
+  <label>
+    Circle Rotate
+    <input type="number" />
+  </label>
+
+  <div class="circle">Hi!</div>
+</main>
 
 <router-outlet />
