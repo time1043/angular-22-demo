@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
+import idolsData from '../../data/idol.json' with { type: 'json' }
 
 @Component({
   imports: [RouterOutlet],
@@ -8,10 +9,5 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
-
-  increment() {
-    this.count.update((count) => count + 1)
-  }
+  idols = signal(idolsData)
 }
