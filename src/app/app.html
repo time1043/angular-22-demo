@@ -7,22 +7,19 @@
   </div>
 
   <ul class="todo-list">
-    <li>
-      <span> Todo Demo </span>
+    @for (todo of todoList(); track todo.id) {
+      <li>
+        <span [class]="todo.done ? 'done' : ''"> {{ todo.name }} </span>
 
-      <button class="action">Done</button>
-      <button class="action delete">Remove</button>
-    </li>
-    <li>
-      <span class="done"> Todo Demo </span>
-
-      <button class="action">Undo</button>
-      <button class="action delete">Remove</button>
-    </li>
-    <li class="empty">No todos</li>
+        <button class="action">Done</button>
+        <button class="action delete">Remove</button>
+      </li>
+    } @empty {
+      <li class="empty">No todos</li>
+    }
   </ul>
 
-  <p class="summary">X Todos</p>
+  <p class="summary">{{ todoList().length }} Todos</p>
 </main>
 
 <router-outlet />

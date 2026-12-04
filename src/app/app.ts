@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
 
 /*
@@ -8,6 +8,17 @@ import { RouterOutlet } from '@angular/router'
  * 3. Implement add / remove / toggle
  */
 
+type Todo = {
+  id: string
+  name: string
+  done: boolean
+}
+
+const todoListInitialData: Todo[] = [
+  { id: '1', name: 'react', done: true },
+  { id: '2', name: 'vue', done: false },
+]
+
 @Component({
   imports: [RouterOutlet],
   selector: 'app-root',
@@ -15,10 +26,5 @@ import { RouterOutlet } from '@angular/router'
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
-
-  increment() {
-    this.count.update((count) => count + 1)
-  }
+  todoList = signal<Todo[]>([...todoListInitialData])
 }
