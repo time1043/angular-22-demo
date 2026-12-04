@@ -1,27 +1,31 @@
 <main>
-  <button>Reset</button>
+  <button (click)="handleReset()">Reset</button>
 
   <label>
     Background color
-    <input type="color" value="#45d619" />
+    <input
+      type="color"
+      [value]="backgroundColor()"
+      (change)="backgroundColor.set($event.target.value)"
+    />
   </label>
 
   <label>
     Circle Text
-    <input type="text" value="Hi!" />
+    <input type="text" [value]="circleText()" (change)="circleText.set($event.target.value)" />
   </label>
 
   <label>
     Circle Size
-    <input type="number" />
+    <input type="number" [value]="circleSize()" (change)="setCircleSize($event)" />
   </label>
 
   <label>
     Circle Rotate
-    <input type="number" />
+    <input type="number" [value]="circleRotate()" (change)="setCircleRotate($event)" />
   </label>
 
-  <div class="circle">Hi!</div>
+  <div class="circle" [style]="circleStyles()">{{ circleText() }}</div>
 </main>
 
 <router-outlet />
