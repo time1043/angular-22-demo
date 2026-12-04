@@ -11,8 +11,10 @@
       <li>
         <span [class]="todo.done ? 'done' : ''"> {{ todo.name }} </span>
 
-        <button class="action">Done</button>
-        <button class="action delete">Remove</button>
+        <button class="action" (click)="handleToggleTodo(todo.id)">
+          {{ todo.done ? 'Undo' : 'Done' }}
+        </button>
+        <button class="action delete" (click)="handleRemoveTodo(todo.id)">Remove</button>
       </li>
     } @empty {
       <li class="empty">No todos</li>

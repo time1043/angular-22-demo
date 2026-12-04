@@ -27,4 +27,14 @@ const todoListInitialData: Todo[] = [
 })
 export class App {
   todoList = signal<Todo[]>([...todoListInitialData])
+
+  handleToggleTodo(todoId: string) {
+    this.todoList.update((todos) =>
+      todos.map((todo) => (todo.id === todoId ? ({ ...todo, done: !todo.done } as Todo) : todo)),
+    )
+  }
+
+  handleRemoveTodo(todoId: string) {
+    this.todoList.update((todos) => todos.filter((todo) => todo.id !== todoId))
+  }
 }
