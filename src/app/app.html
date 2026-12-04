@@ -3,25 +3,25 @@
 
   <label>
     Background color
-    <input type="color" value="#45d619" />
+    <input type="color" [formField]="circleForm.backgroundColor" />
   </label>
 
   <label>
     Circle Text
-    <input type="text" value="Hi!" />
+    <input type="text" [formField]="circleForm.circleText" />
   </label>
 
   <label>
     Circle Size
-    <input type="number" />
+    <input type="number" [formField]="circleForm.circleSize" />
   </label>
 
   <label>
     Circle Rotate
-    <input type="number" />
+    <input type="number" [formField]="circleForm.circleRotate" />
   </label>
 
-  <div class="circle">Hi!</div>
+  <div class="circle" [style]="circleStyles()">{{ circleForm.circleText().value() }}</div>
 </main>
 
 <router-outlet />

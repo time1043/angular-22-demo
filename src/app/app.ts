@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core'
+import { form, FormField } from '@angular/forms/signals'
 import { RouterOutlet } from '@angular/router'
 
 /*
@@ -15,17 +16,35 @@ import { RouterOutlet } from '@angular/router'
  * 4. Implement the reset button
  */
 
+interface CircleData {
+  backgroundColor: string
+  circleText: string
+  circleSize: number
+  circleRotate: number
+}
+
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormField],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  count = signal(0)
-  doubleCount = computed(() => this.count() * 2)
+  circleModel = signal<CircleData>({
+    backgroundColor: '#45d619',
+    circleText: 'Hi!',
+    circleSize: 150,
+    circleRotate: 0,
+  })
+  circleForm = form(this.circleModel)
 
-  increment() {
-    this.count.update((count) => count + 1)
-  }
+  circleStyles = computed(() => {
+    return {
+      backgroundColor: `${this.circleForm.backgroundColor().value()}`,
+      height: `${this.circleForm.circleSize().value()}px`,
+      width: `${this.circleForm.circleSize().value()}px`,
+      lineHeight: `${this.circleForm.circleSize().value()}px`,
+      transform: `rotate(${this.circleForm.circleRotate().value()}deg)`,
+    }
+  })
 }
