@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, computed, signal } from '@angular/core'
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals'
 import { RouterOutlet } from '@angular/router'
 
@@ -34,6 +34,10 @@ const todoInitialData: Todo = {
 })
 export class App {
   todoList = signal<Todo[]>([...todoListInitialData])
+  sortedTodoList = computed(() => {
+    const todos = this.todoList()
+    return [...todos.filter((t) => !t.done), ...todos.filter((t) => t.done)]
+  })
 
   todoModel = signal<Todo>({ ...todoInitialData })
   todoForm = form(this.todoModel, (schemaPath) => {

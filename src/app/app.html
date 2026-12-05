@@ -15,7 +15,7 @@
   }
 
   <ul class="todo-list">
-    @for (todo of todoList(); track todo.id) {
+    @for (todo of sortedTodoList(); track todo.id) {
       <li>
         <span [class]="todo.done ? 'done' : ''"> {{ todo.name }} </span>
 
