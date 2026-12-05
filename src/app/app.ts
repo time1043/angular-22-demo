@@ -21,7 +21,7 @@ const todoListInitialData: Todo[] = [
 ]
 
 const todoInitialData: Todo = {
-  id: String(Date.now()),
+  id: String(Date.now()), // call once, always the same one 🐛
   name: '',
   done: false,
 }
@@ -53,7 +53,14 @@ export class App {
   }
 
   handleAddTodo() {
-    this.todoList.update((todos) => [...todos, this.todoForm().value()])
+    if (this.todoForm().invalid()) return
+
+    const newTodo: Todo = {
+      ...this.todoForm().value(),
+      id: String(Date.now()), // 🔧
+      name: this.todoForm().value().name.trim(),
+    }
+    this.todoList.update((todos) => [...todos, newTodo])
 
     this.todoForm().value.set({ ...todoInitialData })
   }
