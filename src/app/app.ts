@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core'
+import { form, FormField, minLength, pattern, required } from '@angular/forms/signals'
 import { RouterOutlet } from '@angular/router'
 
 /*
@@ -19,14 +20,27 @@ const todoListInitialData: Todo[] = [
   { id: '2', name: 'vue', done: false },
 ]
 
+const todoInitialData: Todo = {
+  id: String(Date.now()),
+  name: '',
+  done: false,
+}
+
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormField],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   todoList = signal<Todo[]>([...todoListInitialData])
+
+  todoModel = signal<Todo>({ ...todoInitialData })
+  todoForm = form(this.todoModel, (schemaPath) => {
+    required(schemaPath.name, { message: 'name is required' })
+    minLength(schemaPath.name, 2, { message: 'name must be at least 2 characters' })
+    pattern(schemaPath.name, /\S/, { message: 'name cannot consist entirely of spaces' })
+  })
 
   handleToggleTodo(todoId: string) {
     this.todoList.update((todos) =>
@@ -36,5 +50,11 @@ export class App {
 
   handleRemoveTodo(todoId: string) {
     this.todoList.update((todos) => todos.filter((todo) => todo.id !== todoId))
+  }
+
+  handleAddTodo() {
+    this.todoList.update((todos) => [...todos, this.todoForm().value()])
+
+    this.todoForm().value.set({ ...todoInitialData })
   }
 }

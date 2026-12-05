@@ -2,9 +2,17 @@
   <h1>Todo Challenge</h1>
 
   <div class="todo-form">
-    <input class="todo-input" placeholder="Add a todo" />
-    <button type="button">Add</button>
+    <input class="todo-input" placeholder="Add a todo" [formField]="todoForm.name" />
+    <button type="button" (click)="handleAddTodo()">Add</button>
   </div>
+  @if (todoForm.name().invalid()) {
+    <p class="error">name has validation errors:</p>
+    <ul class="error">
+      @for (error of todoForm.name().errors(); track error.message) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
 
   <ul class="todo-list">
     @for (todo of todoList(); track todo.id) {
