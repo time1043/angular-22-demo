@@ -1,4 +1,4 @@
-import { Component } from '@angular/core'
+import { Component, input } from '@angular/core'
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core'
   styleUrl: './background-color-field.css',
   templateUrl: './background-color-field.html',
 })
-export class BackgroundColorField {}
+export class BackgroundColorField {
+  readonly color = input.required<string>() // signal - prop
+}
