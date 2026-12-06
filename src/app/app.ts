@@ -59,4 +59,8 @@ export class App {
   handleReset() {
     this.circleForm().value.set({ ...circleDataInitialValue })
   }
+
+  handleBackgroundColorChange(colorValue: string) {
+    this.circleForm.backgroundColor().value.set(colorValue)
+  }
 }

@@ -1,7 +1,10 @@
 <main>
   <button (click)="handleReset()">Reset</button>
 
-  <app-background-color-field [color]="circleForm.backgroundColor().value()" />
+  <app-background-color-field
+    [color]="circleForm.backgroundColor().value()"
+    (colorChange)="handleBackgroundColorChange($event)"
+  />
 
   <label>
     Circle Text

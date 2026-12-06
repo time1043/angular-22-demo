@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core'
+import { Component, input, output } from '@angular/core'
 
 @Component({
   imports: [],
@@ -7,5 +7,11 @@ import { Component, input } from '@angular/core'
   templateUrl: './background-color-field.html',
 })
 export class BackgroundColorField {
-  readonly color = input.required<string>() // signal - prop
+  readonly color = input.required<string>() // signal - prop: parent -> children
+  readonly colorChange = output<string>() // emit: parent <- children
+
+  onColorChange(event: Event) {
+    const value = (event.target as HTMLInputElement).value
+    this.colorChange.emit(value)
+  }
 }
