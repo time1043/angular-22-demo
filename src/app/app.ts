@@ -1,4 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core'
+import { HttpClient } from '@angular/common/http'
+import { Component, inject, OnInit, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
 
 // https://api.adviceslip.com/
@@ -22,16 +23,17 @@ export class App implements OnInit {
     this.getAdvice()
   }
 
+  private httpClient = inject(HttpClient)
+
   advice = signal('Try to get some advices')
   isLoading = signal(false)
 
-  async getAdvice() {
+  getAdvice() {
     this.isLoading.set(true)
 
-    const response = await fetch(url)
-    const data = (await response.json()) as Advice
-
-    this.advice.set(data.slip.advice)
-    this.isLoading.set(false)
+    this.httpClient.get<Advice>(url).subscribe((data) => {
+      this.advice.set(data.slip.advice)
+      this.isLoading.set(false)
+    })
   }
 }
