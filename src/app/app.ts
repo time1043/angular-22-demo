@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core'
+import { Component, OnInit, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
 
 // https://api.adviceslip.com/
@@ -17,7 +17,11 @@ type Advice = {
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
+export class App implements OnInit {
+  ngOnInit(): void {
+    this.getAdvice()
+  }
+
   advice = signal('Try to get some advices')
   isLoading = signal(false)
 
