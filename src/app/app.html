@@ -1,7 +1,9 @@
 <div>
   <h1>Advices</h1>
   <p>{{ isLoading() ? 'Loading...' : advice() }}</p>
-  <button type="button" [disabled]="isLoading()" (click)="getAdvice()">Get Advice</button>
+  <button type="button" [disabled]="isLoading()" (click)="adviceService.getAdvice()">
+    Get Advice
+  </button>
 </div>
 
 <router-outlet />

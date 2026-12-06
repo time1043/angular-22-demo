@@ -1,16 +1,6 @@
-import { HttpClient } from '@angular/common/http'
-import { Component, inject, OnInit, signal } from '@angular/core'
+import { Component, inject, OnInit } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
-
-// https://api.adviceslip.com/
-const url = 'https://api.adviceslip.com/advice'
-
-type Advice = {
-  slip: {
-    id: number
-    advice: string
-  }
-}
+import { AdviceService } from './advice-service'
 
 @Component({
   imports: [RouterOutlet],
@@ -20,20 +10,10 @@ type Advice = {
 })
 export class App implements OnInit {
   ngOnInit(): void {
-    this.getAdvice()
+    this.adviceService.getAdvice()
   }
 
-  private httpClient = inject(HttpClient)
-
-  advice = signal('Try to get some advices')
-  isLoading = signal(false)
-
-  getAdvice() {
-    this.isLoading.set(true)
-
-    this.httpClient.get<Advice>(url).subscribe((data) => {
-      this.advice.set(data.slip.advice)
-      this.isLoading.set(false)
-    })
-  }
+  adviceService = inject(AdviceService)
+  advice = this.adviceService.advice
+  isLoading = this.adviceService.isLoading
 }
