@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http'
 import { inject, Service, signal } from '@angular/core'
+import { catchError, finalize, map, of, retry, tap } from 'rxjs'
 
 // https://api.adviceslip.com/
 const url = 'https://api.adviceslip.com/advice'
@@ -22,16 +23,20 @@ export class AdviceService {
     this.isLoading.set(true)
 
     // get<Advice>(): Observable<Advice> - rxjs
-    this.httpClient.get<Advice>(url, { timeout: 1000 }).subscribe({
-      next: (data) => {
-        this.advice.set(data.slip.advice)
-        this.isLoading.set(false)
-      },
-      error: (err) => {
-        console.log(err.message) // 'Http failure response for https://api.adviceslip.com/advice: 0 undefined'
-        this.advice.set('timeout')
-        this.isLoading.set(false)
-      },
-    })
+    this.httpClient
+      .get<Advice>(url, { timeout: 1000 })
+      // Define via pipe
+      .pipe(
+        map((response) => response.slip.advice),
+        catchError((err) => {
+          console.log(err.message)
+          return of(`timeout`)
+        }),
+        finalize(() => this.isLoading.set(false)), // write once ✅
+      )
+      // Trigger via subscribe
+      .subscribe((data) => {
+        this.advice.set(data) // data: string - response.slip.advice
+      })
   }
 }
