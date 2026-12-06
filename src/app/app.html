@@ -5,16 +5,7 @@
 
   <app-circle-text-field [text]="circleForm.circleText" />
 
-  <app-circle-size-field [size]="circleForm.circleSize">
-    @if (circleForm.circleSize().invalid()) {
-      <p class="error">circleSize has validation errors:</p>
-      <ul>
-        @for (error of circleForm.circleSize().errors(); track error) {
-          <li>{{ error.message }}</li>
-        }
-      </ul>
-    }
-  </app-circle-size-field>
+  <app-circle-size-field [size]="circleForm.circleSize" />
 
   <app-circle-rotate-field [rotate]="circleForm.circleRotate">
     @if (circleForm.circleRotate().invalid()) {

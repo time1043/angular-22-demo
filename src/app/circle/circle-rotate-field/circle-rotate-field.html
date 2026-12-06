@@ -1,5 +1,5 @@
 <label>
   Circle Rotate {{ rotate()().value() }}
   <input type="range" [formField]="rotate()" />
-  <ng-content />
+  <app-field-errors [field]="rotate()()" [label]="'circleRotate'" />
 </label>

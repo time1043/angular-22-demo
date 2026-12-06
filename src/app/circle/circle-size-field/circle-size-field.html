@@ -1,5 +1,5 @@
 <label>
   Circle Size
   <input type="number" [formField]="size()" />
-  <ng-content />
+  <app-field-errors [field]="size()()" [label]="'circleSize'" />
 </label>
