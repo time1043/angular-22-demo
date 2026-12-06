@@ -3,10 +3,7 @@
 
   <app-background-color-field [(color)]="circleForm.backgroundColor().value" />
 
-  <label>
-    Circle Text
-    <input type="text" [formField]="circleForm.circleText" />
-  </label>
+  <app-circle-text-field [(text)]="circleForm.circleText().value" />
 
   <label>
     Circle Size
