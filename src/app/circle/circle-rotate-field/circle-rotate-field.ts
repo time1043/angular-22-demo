@@ -1,6 +1,6 @@
+import { FieldErrors } from '@/app/common/field-errors/field-errors'
 import { Component, input } from '@angular/core'
 import { FieldTree, FormField } from '@angular/forms/signals'
-import { FieldErrors } from '../../common/field-errors/field-errors'
 
 @Component({
   imports: [FormField, FieldErrors],
