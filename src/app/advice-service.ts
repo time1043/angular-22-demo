@@ -27,6 +27,12 @@ export class AdviceService {
       .get<Advice>(url, { timeout: 1000 })
       // Define via pipe
       .pipe(
+        // retry, map, catchError, finalize
+        retry({ count: 2, delay: 800 }),
+        // tap({
+        //   error: (err) => console.log('tap:error: ', err.message),
+        //   next: (data) => console.log('tap:next: ', data),
+        // }),
         map((response) => response.slip.advice),
         catchError((err) => {
           console.log(err.message)
