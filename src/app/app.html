@@ -16,9 +16,7 @@
     }
   </app-circle-size-field>
 
-  <label>
-    Circle Rotate {{ circleForm.circleRotate().value() }}
-    <input type="range" [formField]="circleForm.circleRotate" />
+  <app-circle-rotate-field [(rotate)]="circleForm.circleRotate().value">
     @if (circleForm.circleRotate().invalid()) {
       <p class="error">circleRotate has validation errors:</p>
       <ul>
@@ -27,7 +25,7 @@
         }
       </ul>
     }
-  </label>
+  </app-circle-rotate-field>
 
   <div class="circle" [style]="circleStyles()">{{ circleForm.circleText().value() }}</div>
 </main>
