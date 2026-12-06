@@ -19,11 +19,15 @@ type Advice = {
 })
 export class App {
   advice = signal('Try to get some advices')
+  isLoading = signal(false)
 
   async getAdvice() {
+    this.isLoading.set(true)
+
     const response = await fetch(url)
     const data = (await response.json()) as Advice
 
     this.advice.set(data.slip.advice)
+    this.isLoading.set(false)
   }
 }
