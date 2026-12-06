@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core'
-import { form, FormField, max, min } from '@angular/forms/signals'
+import { form, max, min } from '@angular/forms/signals'
 import { RouterOutlet } from '@angular/router'
 import { BackgroundColorField } from './circle/background-color-field/background-color-field'
 import { CircleRotateField } from './circle/circle-rotate-field/circle-rotate-field'
@@ -37,7 +37,6 @@ const circleDataInitialValue: CircleData = {
 @Component({
   imports: [
     RouterOutlet,
-    FormField,
     BackgroundColorField,
     CircleTextField,
     CircleSizeField,
