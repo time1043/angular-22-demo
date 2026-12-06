@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core'
 import { RouterOutlet } from '@angular/router'
+import { injectQuery } from '@tanstack/angular-query'
 
 // https://api.adviceslip.com/
 const url = 'https://api.adviceslip.com/advice'
@@ -17,21 +18,17 @@ type Advice = {
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
-  ngOnInit(): void {
-    this.getAdvice()
-  }
-
-  advice = signal('Try to get some advices')
-  isLoading = signal(false)
+export class App {
+  adviceQuery = injectQuery(() => ({
+    queryKey: ['advice'],
+    queryFn: () => this.getAdvice(),
+    // enabled: true, // default true
+  }))
 
   async getAdvice() {
-    this.isLoading.set(true)
-
     const response = await fetch(url)
     const data = (await response.json()) as Advice
 
-    this.advice.set(data.slip.advice)
-    this.isLoading.set(false)
+    return data.slip.advice
   }
 }

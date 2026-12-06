@@ -1,7 +1,17 @@
 <div>
   <h1>Advices</h1>
-  <p>{{ isLoading() ? 'Loading...' : advice() }}</p>
-  <button type="button" [disabled]="isLoading()" (click)="getAdvice()">Get Advice</button>
+
+  @if (adviceQuery.isPending()) {
+    <p>Loading...</p>
+  } @else if (adviceQuery.isError()) {
+    <p>Error: {{ adviceQuery.error()?.message }}</p>
+  } @else {
+    <p>{{ adviceQuery.data() }}</p>
+  }
+
+  <button type="button" [disabled]="adviceQuery.isFetching()" (click)="adviceQuery.refetch()">
+    Get Advice
+  </button>
 </div>
 
 <router-outlet />
