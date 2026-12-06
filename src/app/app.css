@@ -9,22 +9,7 @@ main {
   justify-content: center;
   height: 100vh;
 }
-label {
-  margin-bottom: 20px;
-  font-size: 20px;
-  display: block;
-}
-select {
-  font-size: 20px;
-  margin-bottom: 20px;
-}
-input[type='number'],
-input[type='text'] {
-  display: block;
-  font-size: 20px;
-  width: 200px;
-  margin-bottom: 20px;
-}
+
 .circle {
   width: 150px;
   height: 150px;
