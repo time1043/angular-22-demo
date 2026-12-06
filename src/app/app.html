@@ -6,25 +6,11 @@
   <app-circle-text-field [(text)]="circleForm.circleText().value" />
 
   <app-circle-size-field [(size)]="circleForm.circleSize().value">
-    @if (circleForm.circleSize().invalid()) {
-      <p class="error">circleSize has validation errors:</p>
-      <ul>
-        @for (error of circleForm.circleSize().errors(); track error) {
-          <li>{{ error.message }}</li>
-        }
-      </ul>
-    }
+    <app-field-errors [field]="circleForm.circleSize()" [label]="'circleSize'" />
   </app-circle-size-field>
 
   <app-circle-rotate-field [(rotate)]="circleForm.circleRotate().value">
-    @if (circleForm.circleRotate().invalid()) {
-      <p class="error">circleRotate has validation errors:</p>
-      <ul>
-        @for (error of circleForm.circleRotate().errors(); track error) {
-          <li>{{ error.message }}</li>
-        }
-      </ul>
-    }
+    <app-field-errors [field]="circleForm.circleRotate()" [label]="'circleRotate'" />
   </app-circle-rotate-field>
 
   <div class="circle" [style]="circleStyles()">{{ circleForm.circleText().value() }}</div>

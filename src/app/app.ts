@@ -5,6 +5,7 @@ import { BackgroundColorField } from './circle/background-color-field/background
 import { CircleRotateField } from './circle/circle-rotate-field/circle-rotate-field'
 import { CircleSizeField } from './circle/circle-size-field/circle-size-field'
 import { CircleTextField } from './circle/circle-text-field/circle-text-field'
+import { FieldErrors } from './common/field-errors/field-errors'
 
 /*
  * Goal:
@@ -41,6 +42,7 @@ const circleDataInitialValue: CircleData = {
     CircleTextField,
     CircleSizeField,
     CircleRotateField,
+    FieldErrors,
   ],
   selector: 'app-root',
   styleUrl: './app.css',
