@@ -1,7 +1,15 @@
 <div>
   <h1>Advices</h1>
-  <p>{{ isLoading() ? 'Loading...' : advice() }}</p>
-  <button type="button" [disabled]="isLoading()" (click)="adviceService.getAdvice()">
+
+  @if (adviceResource.isLoading()) {
+    <p>Loading...</p>
+  } @else if (error(); as error) {
+    <p>{{ error.message }}</p>
+  } @else {
+    <p>{{ adviceResource.value() }}</p>
+  }
+
+  <button type="button" [disabled]="isLoading()" (click)="adviceResource.reload()">
     Get Advice
   </button>
 </div>
