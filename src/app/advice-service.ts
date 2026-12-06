@@ -21,9 +21,17 @@ export class AdviceService {
   getAdvice() {
     this.isLoading.set(true)
 
-    this.httpClient.get<Advice>(url).subscribe((data) => {
-      this.advice.set(data.slip.advice)
-      this.isLoading.set(false)
+    // get<Advice>(): Observable<Advice> - rxjs
+    this.httpClient.get<Advice>(url, { timeout: 1000 }).subscribe({
+      next: (data) => {
+        this.advice.set(data.slip.advice)
+        this.isLoading.set(false)
+      },
+      error: (err) => {
+        console.log(err.message) // 'Http failure response for https://api.adviceslip.com/advice: 0 undefined'
+        this.advice.set('timeout')
+        this.isLoading.set(false)
+      },
     })
   }
 }
